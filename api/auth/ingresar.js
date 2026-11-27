@@ -8,7 +8,7 @@ export default function handler(req, res) {
   enviarPagina(res, 200, {
     eyebrow: "Onboarding Neix",
     titulo: "Bienvenido a Neix",
-    texto: "Entrá con tu cuenta de Neix para hacer el recorrido y consultar el directorio, el glosario y los productos.",
+    texto: "Entrá con tu cuenta de Neix para hacer el recorrido, conocer al equipo y consultar el glosario y los productos.",
     boton: { href: "/api/auth/login?next=" + encodeURIComponent(destino), texto: "Entrar con Microsoft", microsoft: true },
     nota: "Usá tu cuenta @neix.com.ar. La sesión dura hasta el final del día.",
   });

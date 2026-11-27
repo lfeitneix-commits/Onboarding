@@ -1292,7 +1292,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
         </div>
         <div class="how">
           <div><b>1. Hacé el recorrido</b><p>Cinco pasos cortos, en orden. Cada uno termina con una pregunta y queda marcado en el menú cuando lo completás.</p></div>
-          <div><b>2. Consultá los recursos</b><p>Directorio, glosario, productos y tu lista de primeros 30 días están siempre en la sección Recursos.</p></div>
+          <div><b>2. Consultá los recursos</b><p>Personas, glosario, productos y tu lista de primeros 30 días están siempre en la sección Recursos.</p></div>
           <div><b>3. Buscá lo que necesites</b><p>La lupa de arriba encuentra personas, productos y términos. También lo abrís con <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p></div>
         </div>
         <div class="sec">
@@ -1376,7 +1376,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
       <!-- 03 EQUIPOS -->
       <section data-view="equipos" hidden>
         <header class="phead"><div><div class="k"><span class="eb">Equipos y organigrama</span></div><h1>¿Con quién vas a <em>trabajar</em>?</h1><p class="lead">Quién lidera cada área y quiénes la integran.</p></div><div class="big">03</div></header>
-        <div class="seg" role="group" aria-label="Vista"><button data-ov="org" aria-pressed="true">Organigrama</button><button data-ov="dir" aria-pressed="false">Directorio</button></div>
+        <div class="seg" role="group" aria-label="Vista"><button data-ov="org" aria-pressed="true">Organigrama</button><button data-ov="dir" aria-pressed="false">Personas</button></div>
         <div id="ov-org"><div id="org"></div></div>
         <div id="ov-dir" hidden>
           <div class="search" style="margin-bottom:1rem"><svg><use href="#mag"/></svg><input type="search" id="dq" placeholder="Buscá por nombre o área" aria-label="Buscar personas"></div>
@@ -1643,7 +1643,7 @@ STEPS.forEach(s=>{ const T={"quienes-somos":["Quiénes somos","Quiénes <em>somo
 PRODS.forEach(p=>{ if(SIMPLE[p.id]) GL.push([p.n,'Productos de Neix',SIMPLE[p.id][0],SIMPLE[p.id][1],[],HUB]); });
 const RLINKS=[
   {r:"recursos",n:"Todos los recursos",i:"grid"},
-  {r:"directorio",n:"Directorio",i:"people"},
+  {r:"directorio",n:"Personas",i:"people"},
   {r:"beneficios",n:"Beneficios",i:"gift"}
 ];
 
@@ -1672,7 +1672,7 @@ const CL=[
     ["s2","Sumate al canal Tiburones en Teams","Ahí se comparten todas las novedades internas."],
     ["s3","Leé el último informe semanal de Estrategia","Es la mejor forma de entender cómo leemos el mercado."],
     ["s4","Mirá “Cómo arrancan la semana los mercados”","El video semanal que produce Marketing."],
-    ["s5","Tomate un café con alguien de otra área","Elegí a alguien del directorio que todavía no conozcas."]]},
+    ["s5","Tomate un café con alguien de otra área","Elegí a alguien que todavía no conozcas: lo encontrás en Personas."]]},
   {t:"Tu primer mes",w:"Para integrarte",i:[
     ["m1","Repasá Neix 7 con tu líder","Los siete principios de cómo trabajamos juntos."],
     ["m2","Recorré el Product Hub","El catálogo que usan los comerciales con cada cliente."],
@@ -1709,9 +1709,9 @@ function paintNav(){
 const VIEWS=["inicio",...STEPS.map(s=>s.r),"recursos","glosario","beneficios","primeros-dias"];
 function go(r,opts={}){
   r=r||'inicio';
-  if(r==='directorio'){route='equipos';sub='dir';orgView('dir');}
+  if(r==='directorio'||r==='personas'){route='equipos';sub='dir';orgView('dir');}
   else{ route=VIEWS.includes(r)?r:'inicio'; sub=null; if(route==='equipos') orgView('org'); }
-  const hash=r==='inicio'?'':'#'+r;
+  const hash=r==='inicio'?'':r==='directorio'?'#personas':'#'+r;
   if(location.hash!==hash){try{history.replaceState(null,'',hash||location.pathname+location.search);}catch(e){}}
   $$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==route);
   const si=STEPS.findIndex(s=>s.r===route);
@@ -1725,7 +1725,7 @@ function go(r,opts={}){
   const l=RLINKS.find(x=>x.r===r);
   document.title=(route==='inicio'?'Bienvenido':STEPS[si]?.n||l?.n||'Neix')+' · Neix';
 }
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(!h||VIEWS.includes(h)||h==='directorio') go(h);});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(!h||VIEWS.includes(h)||h==='directorio'||h==='personas') go(h);});
 
 /* ── Inicio ── */
 function nextStep(){for(let i=0;i<STEPS.length;i++) if(!st.done.includes(i)) return i; return -1;}
@@ -2027,7 +2027,7 @@ $('bgrid').innerHTML=[
 const RES=[
   {g:"Personas",d:"Para saber quién es quién y a quién recurrir.",items:[
     {n:"Organigrama",p:"Gerencia, unidades de negocio y áreas de soporte, con sus líderes.",i:"people",r:"equipos"},
-    {n:"Directorio",p:`Las ${ALLP.length} personas de Neix, con buscador por nombre y área.`,i:"people",r:"directorio"}]},
+    {n:"Personas",p:`Las ${ALLP.length} personas de Neix, con buscador por nombre y área.`,i:"people",r:"directorio"}]},
   {g:"Negocio y mercado",d:"Para entender qué hacemos y hablar el mismo idioma.",items:[
     {n:"Hub de Productos",p:"Las fichas completas de cada producto, con materiales para el cliente, para consultar antes de una reunión.",i:"box",h:"https://producthubneix.vercel.app/"},
     {n:"Glosario",p:`${GL.length} términos del mercado explicados simple.`,i:"book",r:"glosario"},
@@ -2074,7 +2074,7 @@ function paintNext(i){
   const back=i>0?`<button class="backlink" data-route="${STEPS[i-1].r}">← Volver al paso ${i}: ${STEPS[i-1].n}</button>`:`<button class="backlink" data-route="inicio">← Volver al inicio</button>`;
   if(i<STEPS.length-1){const n=STEPS[i+1];
     el.innerHTML=`<p class="bridge">${n.br}</p><button class="nextcard" data-route="${n.r}"><span class="n">0${i+2}</span><span><small>Capítulo ${i+2} · ${n.nv}</small><b>${n.q}</b></span><span class="go">Continuar</span></button>${back}`;}
-  else el.innerHTML=(st.done.length===STEPS.length?`<div class="done-banner"><h3>Completaste el <em>recorrido</em>.</h3><p>Ya sabés a dónde llegaste, cómo nos organizamos, con quién vas a trabajar, qué ofrecemos, cómo hablamos, con qué trabajamos y qué te ofrece Neix. El directorio y el glosario quedan siempre en Recursos.</p></div>`:'')+
+  else el.innerHTML=(st.done.length===STEPS.length?`<div class="done-banner"><h3>Completaste el <em>recorrido</em>.</h3><p>Ya sabés a dónde llegaste, cómo nos organizamos, con quién vas a trabajar, qué ofrecemos, cómo hablamos, con qué trabajamos y qué te ofrece Neix. Las personas y el glosario quedan siempre en Recursos.</p></div>`:'')+
     `<p class="bridge">Y para arrancar con todo, tu lista de los primeros 30 días.</p><button class="nextcard" data-route="primeros-dias"><span class="n">→</span><span><small>Tu ingreso</small><b>Tus primeros 30 días</b></span><span class="go">Ver la lista</span></button>${back}`;
 }
 STEPS.forEach((_,i)=>renderQuiz(i));
@@ -2141,7 +2141,7 @@ document.addEventListener('click',e=>{
   if(el=t.closest('[data-unit]')) return showUnit(el.dataset.unit,true);
   if(el=t.closest('[data-team]')) return openTeam(el.dataset.team);
   if(el=t.closest('[data-punit]')){window.open(HUB,'_blank','noopener');return;}if(false){pf={u:el.dataset.punit,c:"Todas",q:""};$('pq').value='';paintProds();return go('productos');}
-  if(el=t.closest('[data-ov]')){const v=el.dataset.ov;orgView(v);sub=v==='dir'?'dir':null;try{history.replaceState(null,'',v==='dir'?'#directorio':'#equipos');}catch(_){}paintNav();return;}
+  if(el=t.closest('[data-ov]')){const v=el.dataset.ov;orgView(v);sub=v==='dir'?'dir':null;try{history.replaceState(null,'',v==='dir'?'#personas':'#equipos');}catch(_){}paintNav();return;}
   if(el=t.closest('[data-da]')){df.a=el.dataset.da;return paintDir();}
   if(el=t.closest('[data-pu]')){pf.u=el.dataset.pu;return paintProds();}
   if(el=t.closest('[data-pc]')){pf.c=el.dataset.pc;return paintProds();}

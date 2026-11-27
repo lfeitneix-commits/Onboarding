@@ -1107,12 +1107,8 @@ html body #journey.journey .jc{min-height:0!important}
 .upback.open{opacity:1;pointer-events:auto}
 #unitPanel .up-x{position:sticky;float:right;top:0;margin:-.6rem -.8rem 0 0;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2,#f1ede7);color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;z-index:2}
 #unitPanel .up-x:hover{background:var(--line-2,#e2dcd3)}
-/* Panel de cada área: subtítulo alineado con el título y lista con viñetas */
+/* Panel de cada área: subtítulo alineado con el título */
 #unitPanel .who{padding:0!important;margin-top:.15rem}
-#unitPanel .up-h{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--arena);margin:1.4rem 0 .6rem}
-#unitPanel .up-list{margin:0 0 1.4rem;padding:0;list-style:none;display:grid;gap:.55rem}
-#unitPanel .up-list li{border:0!important;padding:0 0 0 1.1rem!important;position:relative;font-size:.93rem;line-height:1.45;color:var(--ink)}
-#unitPanel .up-list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--arena)}
 @media (max-width:640px){#unitPanel.open{top:auto;bottom:0;left:0;right:0;margin:0;width:100%;max-height:85vh;border-radius:20px 20px 0 0;padding-bottom:calc(1.6rem + env(safe-area-inset-bottom,0px));animation:upSheet .38s cubic-bezier(.2,.7,.2,1) both}@keyframes upSheet{from{translate:0 40px;opacity:0}to{translate:0 0;opacity:1}}}
 @media (prefers-reduced-motion:reduce){#unitPanel.open{animation:none}}
 [data-punit]{display:none!important}
@@ -1832,7 +1828,6 @@ function showUnit(k,scroll){
   const keys=[...UNITS,...SUPPORT], i=keys.indexOf(k);
   $('unitPanel').innerHTML=`<div class="kind">${a.kind}</div><h3>${a.n}</h3><div class="who">${a.s}</div>
     <p class="what">${a.what}</p>
-    <h5 class="up-h">En el día a día</h5><ul class="up-list">${a.items.map(x=>`<li>${x}</li>`).join('')}</ul>
     ${a.inner?`<p style="font-size:.9rem;color:var(--muted);margin-bottom:1rem">Dentro de la Mesa trabaja ${a.inner.n}: ${a.inner.d.charAt(0).toLowerCase()+a.inner.d.slice(1)}</p>`:''}
     ${LEADS(a).map(l=>`<div class="leadrow">${av(l.n)}<div><b>${l.n}</b><small>${l.r}</small></div></div>`).join('')}
     <div class="acts"><button class="btn" data-team="${k}">Ver el equipo (${(TEAM[k]||[]).length})</button>${isU&&nP?`<button class="btn" data-punit="${lbl}">Ver sus productos en el Hub ↗</button>`:''}${i<keys.length-1?`<button class="btn primary" data-unit="${keys[i+1]}">Siguiente: ${AREAS[keys[i+1]].n}</button>`:''}</div>`;

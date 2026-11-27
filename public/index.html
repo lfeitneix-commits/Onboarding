@@ -963,6 +963,8 @@ h1 em,h2 em,h3 em{font-style:normal!important;font-weight:300!important}
 .g-btn{margin-top:1.8rem;background:#EDE8E1;color:#1D1D1B;border:0;border-radius:999px;padding:.85rem 2.2rem;font-size:.95rem;font-weight:500;min-height:48px;cursor:pointer}
 .g-btn:hover{background:#FFFFFF}
 body.known .namebox{display:none!important}
+#logoutBtn[hidden]{display:none!important}
+#logoutBtn{display:inline-grid;place-items:center;text-decoration:none}
 /* Hilo conductor */
 .journey{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 @media (max-width:1180px){.journey{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -1248,6 +1250,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
   <symbol id="i-brand" viewBox="0 0 20 20"><path d="M4 16 10 4l6 12M6.5 11h7"/></symbol>
   <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 3 2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 20 20"><path d="M8 3.5H4.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1H8M13 6.5 16.5 10 13 13.5M16.5 10H8"/></symbol>
   <symbol id="i-cal" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="1.5"/><path d="M3 8.5h14M7 3v3M13 3v3"/></symbol>
 </svg>
 
@@ -1270,6 +1273,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
         <button class="pill progp" id="progPill"><span id="progTxt"></span><span class="dk"><svg><use href="#arrow"/></svg></span></button>
         <button class="ib" id="searchBtn" aria-label="Buscar personas, productos o términos (Ctrl K)" title="Buscar (Ctrl K)"><svg><use href="#mag"/></svg></button>
         <button class="ib" id="reviewBtn" aria-pressed="false" aria-label="Modo revisión" title="Modo revisión: muestra lo que falta validar"><svg><use href="#i-eye"/></svg></button>
+        <a class="ib" id="logoutBtn" href="/api/auth/logout" hidden aria-label="Cerrar sesión" title="Cerrar sesión"><svg><use href="#i-out"/></svg></a>
       </div>
       <nav class="subnav" id="subnav" aria-label="Subsecciones"></nav>
     </header>
@@ -2279,7 +2283,7 @@ STEPS.forEach(s=>{const h=document.querySelector('[data-view="'+s.r+'"] .phead h
   let ok=false, me=null;
   if(!enClaude){
     // Fuera de claude.ai (Vercel): el ingreso con Microsoft ya lo controló middleware.js; acá solo tomamos el nombre.
-    try{const r=await fetch('/api/auth/yo',{credentials:'same-origin'}); if(r.ok){const j=await r.json(); me={id:j.email,email:j.email,name:j.nombre}; ok=true;}}catch(e){}
+    try{const r=await fetch('/api/auth/yo',{credentials:'same-origin'}); if(r.ok){const j=await r.json(); me={id:j.email,email:j.email,name:j.nombre}; ok=true; const lo=$('logoutBtn'); lo.hidden=false; lo.title=lo.ariaLabel=`Cerrar sesión (${j.email})`; lo.onclick=()=>{st.entered=false;save();};}}catch(e){}
     if(!ok){g.remove();return;}
   }
   document.body.classList.add('lock');

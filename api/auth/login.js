@@ -1,8 +1,8 @@
 // GET /api/auth/login?next=/ruta  ->  ventana de inicio de sesión de Microsoft (cuenta de Neix)
-import { CFG, ESTADO, firmar, azar, cookie, origen, sinConfig } from "../../lib/auth.js";
+import { CFG, ESTADO, firmar, azar, cookie, origen, sinConfig, configurado } from "../../lib/auth.js";
 
 export default async function handler(req, res) {
-  if (!CFG.clientSecret || !CFG.sessionSecret) return sinConfig(res);
+  if (!configurado()) return sinConfig(res);
   const url = new URL(req.url, "https://x");
   let destino = url.searchParams.get("next") || "/";
   if (!destino.startsWith("/") || destino.startsWith("//")) destino = "/"; // solo rutas de la propia guía

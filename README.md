@@ -10,13 +10,19 @@ Para entrar hay que iniciar sesión con la cuenta de Microsoft de Neix (@neix.co
 - Solo entran cuentas del directorio de Neix (@neix.com.ar); si `HABILITADOS` tiene mails, solo esos.
 
 ## Configuración (una vez)
-1. **entra.microsoft.com › App registrations › Hub de Productos Neix** (se reutiliza la misma aplicación):
-   - **Authentication › Web › Redirect URIs › Add URI**: `https://onboardingneix.vercel.app/api/auth/callback` › Save.
+La guía usa su **propia aplicación** de Entra, separada de la del Hub de Productos.
+
+1. **entra.microsoft.com › App registrations › New registration**:
+   - Name: `Onboarding Neix`.
+   - Supported account types: *Accounts in this organizational directory only (Neix – Single tenant)*.
+   - Redirect URI: plataforma **Web**, `https://onboardingneix.vercel.app/api/auth/callback` › Register.
+   - En **Overview**, copiar el **Application (client) ID**.
+   - **Certificates & secrets › Client secrets › New client secret** (24 meses) › copiar el **Value** (se ve una sola vez).
 2. **Vercel › proyecto de la guía › Settings › Environment Variables** (Production):
-   - `AZURE_CLIENT_SECRET` = el mismo secreto que usa el Hub de Productos (o uno nuevo de la misma aplicación).
+   - `AZURE_CLIENT_ID` = el Application (client) ID de "Onboarding Neix".
+   - `AZURE_CLIENT_SECRET` = el Value del secreto de "Onboarding Neix".
    - `SESSION_SECRET` = un texto largo al azar (40 caracteres o más), distinto del Hub.
    - `HABILITADOS` = (opcional) mails que pueden entrar. Vacío: cualquier cuenta @neix.com.ar.
 3. Volver a publicar (Deployments › Redeploy).
 
-Si se usa otra aplicación de Entra, cargar también `AZURE_CLIENT_ID` y `AZURE_TENANT_ID`.
-El secreto de Microsoft vence: renovarlo antes en Entra y actualizarlo en los dos proyectos.
+El secreto de Microsoft vence: anotar la fecha y renovarlo antes en Entra (y actualizarlo en Vercel).

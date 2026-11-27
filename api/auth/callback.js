@@ -1,6 +1,6 @@
 // GET /api/auth/callback  <-  vuelta de Microsoft: valida la cuenta y deja la sesión abierta hasta las 4 de la mañana.
 import { enviarPagina } from "../../lib/pagina.js";
-import { CFG, SESION, ESTADO, segundosHastaFinDelDia, azar, firmar, verificar, leerCookie, decodificarJWT, cookie, origen, habilitado, sinConfig } from "../../lib/auth.js";
+import { CFG, SESION, ESTADO, segundosHastaFinDelDia, azar, firmar, verificar, leerCookie, decodificarJWT, cookie, origen, habilitado, sinConfig, configurado } from "../../lib/auth.js";
 
 const pagina = (res, status, titulo, texto) => enviarPagina(res, status, {
   eyebrow: "Acceso", titulo, texto,
@@ -9,7 +9,7 @@ const pagina = (res, status, titulo, texto) => enviarPagina(res, status, {
 });
 
 export default async function handler(req, res) {
-  if (!CFG.clientSecret || !CFG.sessionSecret) return sinConfig(res);
+  if (!configurado()) return sinConfig(res);
   const url = new URL(req.url, "https://x");
   const estado = await verificar(leerCookie(req.headers.cookie, ESTADO));
   if (url.searchParams.get("error")) return pagina(res, 400, "No pudimos iniciar sesión", "Microsoft no confirmó el ingreso. Probá de nuevo.");

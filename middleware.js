@@ -3,12 +3,12 @@
 // /api/auth/* queda afuera para poder iniciar y cerrar sesión.
 // Mismo esquema que el Hub de Productos.
 import { next } from "@vercel/functions";
-import { CFG, SESION, verificar, leerCookie, habilitado } from "./lib/auth.js";
+import { SESION, FALTA, configurado, verificar, leerCookie, habilitado } from "./lib/auth.js";
 
 export default async function middleware(request) {
   const url = new URL(request.url);
-  if (!CFG.clientSecret || !CFG.sessionSecret) {
-    return new Response("Falta configurar el acceso (AZURE_CLIENT_SECRET y SESSION_SECRET en Vercel).", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
+  if (!configurado()) {
+    return new Response(FALTA, { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
   const sesion = await verificar(leerCookie(request.headers.get("cookie"), SESION));
   if (sesion && habilitado(sesion.email)) return next();

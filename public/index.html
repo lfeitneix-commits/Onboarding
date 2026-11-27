@@ -1640,7 +1640,9 @@ STEPS.forEach((s,i)=>{s.q=STORY[i][0];s.br=STORY[i][1];});
 const HUB='https://producthubneix.vercel.app/';
 STEPS.splice(STEPS.findIndex(s=>s.r==='productos'),1);
 STEPS.forEach(s=>{ const T={"quienes-somos":["Quiénes somos","Quiénes <em>somos</em>"],"unidades":["Áreas","Nuestras <em>áreas</em>"],"equipos":["Equipos y organigrama","Equipos y <em>organigrama</em>"],"glosario":["Glosario financiero","Glosario <em>financiero</em>"],"como-trabajamos":["Plataformas","Nuestras <em>plataformas</em>"],"beneficios":["Beneficios","Nuestros <em>beneficios</em>"]}[s.r]; if(T){ s.nv=T[0]; s.ttl=T[1]; } });
-PRODS.forEach(p=>{ if(SIMPLE[p.id]) GL.push([p.n,'Productos de Neix',SIMPLE[p.id][0],SIMPLE[p.id][1],[],HUB]); });
+// Si el producto ya existe como término (ej. "Canje" y "Canje (MEP ↔ cable)", "CEDEAR" y "CEDEARs"), no se repite: el término suma el link al Hub.
+const glBase=n=>n.replace(/\s*\(.*\)/,'').trim().toLowerCase().replace(/s$/,'');
+PRODS.forEach(p=>{ if(!SIMPLE[p.id]) return; const dup=GL.find(g=>g[1]!=='Productos de Neix'&&glBase(g[0])===glBase(p.n)); if(dup){ dup[5]=HUB; return; } GL.push([p.n,'Productos de Neix',SIMPLE[p.id][0],SIMPLE[p.id][1],[],HUB]); });
 const RLINKS=[
   {r:"recursos",n:"Todos los recursos",i:"grid"},
   {r:"directorio",n:"Personas",i:"people"},

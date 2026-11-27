@@ -1075,7 +1075,15 @@ section.v-in .phead h1,section.v-in .hero h1{animation:heroIn 1.1s cubic-bezier(
 .hero .namebox{display:flex!important;justify-content:center;align-items:center;gap:.6rem;margin:1.1rem auto 0!important;width:fit-content}
 .hero .ctas{justify-content:center}
 html body #journey.journey{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none;margin-left:auto;margin-right:auto}
-html body #journey.journey .jc .cov{height:clamp(150px,13vw,250px)!important}
+html body #journey.journey .jc .cov{height:clamp(160px,15vw,280px)!important}
+/* Las fotos son verticales: cada una se encuadra en lo importante (gente, cartel, velero) */
+#journey .jc:nth-child(1) .cov img{object-position:center 6%}
+#journey .jc:nth-child(2) .cov img{object-position:center 62%}
+#journey .jc:nth-child(3) .cov img{object-position:center 52%}
+#journey .jc:nth-child(4) .cov img{object-position:center 45%}
+#journey .jc:nth-child(5) .cov img{object-position:center 48%}
+#journey .jc:nth-child(6) .cov img{object-position:center 66%}
+#journey .jc .cov::after{background:linear-gradient(180deg,rgba(18,18,17,.18) 0%,transparent 30%,transparent 80%,var(--surface) 100%)!important}
 html body #journey.journey .jc{min-height:0!important}
 @media (max-width:1180px){html body #journey.journey{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:600px){html body #journey.journey{grid-template-columns:1fr 1fr!important}}

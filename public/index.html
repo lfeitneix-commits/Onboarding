@@ -1257,7 +1257,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
     <span class="gate-eb">Onboarding Neix</span>
     <div class="g-checking"><h1 id="gateT">Bienvenida a <em>Neix</em></h1><p>Verificando tu cuenta…</p><span class="g-spin" aria-hidden="true"></span></div>
     <div class="g-ready"><img class="g-av" id="gAv" alt=""><h1 id="gHello">Hola.</h1><p>Ingresás como <b id="gMail"></b></p><button class="g-btn" id="gGo">Ingresar</button></div>
-    <div class="g-denied"><h1>Esta guía es para el equipo de <em>Neix</em></h1><p>Abrí este link con tu cuenta de claude.ai asociada a tu mail <b>@neix.com.ar</b>. Si ya lo hiciste y seguís viendo este mensaje, escribile a Marketing.</p></div>
+    <div class="g-denied"><h1>Esta guía es para el equipo de <em>Neix</em></h1><p>Entrá con tu cuenta <b>@neix.com.ar</b>. Si ya lo hiciste y seguís viendo este mensaje, escribile a Marketing.</p></div>
   </div>
 </div>
 <div class="app">
@@ -2275,11 +2275,16 @@ STEPS.forEach(s=>{const h=document.querySelector('[data-view="'+s.r+'"] .phead h
 /* ── Ingreso con cuenta Neix ── */
 (async()=>{
   const g=$('gate');
-  if(!window.claude||typeof window.claude.use!=='function'){g.remove();return;}
+  const enClaude=!!(window.claude&&typeof window.claude.use==='function');
+  let ok=false, me=null;
+  if(!enClaude){
+    // Fuera de claude.ai (Vercel): el ingreso con Microsoft ya lo controló middleware.js; acá solo tomamos el nombre.
+    try{const r=await fetch('/api/auth/yo',{credentials:'same-origin'}); if(r.ok){const j=await r.json(); me={id:j.email,email:j.email,name:j.nombre}; ok=true;}}catch(e){}
+    if(!ok){g.remove();return;}
+  }
   document.body.classList.add('lock');
   const leave=()=>{g.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>g.remove(),600);};
-  let u=null; try{u=await window.claude.use('user');}catch(e){}
-  let ok=false, me=null;
+  let u=null; if(enClaude){try{u=await window.claude.use('user');}catch(e){}}
   if(u){
     me=await u.me();
     if(me.id){

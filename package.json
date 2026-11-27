@@ -1,0 +1,11 @@
+{
+  "name": "onboarding-neix",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Guía de bienvenida de Neix, con ingreso por cuenta de Microsoft.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@vercel/functions": "^3.11.2"
+  }
+}

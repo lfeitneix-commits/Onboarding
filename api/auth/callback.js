@@ -5,7 +5,6 @@ import { CFG, SESION, ESTADO, segundosHastaFinDelDia, azar, firmar, verificar, l
 const pagina = (res, status, titulo, texto) => enviarPagina(res, status, {
   eyebrow: "Acceso", titulo, texto,
   boton: { href: "/api/auth/ingresar", texto: "Volver a intentar" },
-  links: [{ href: "/api/auth/login?cuenta=1", texto: "Entrar con otra cuenta" }],
 });
 
 export default async function handler(req, res) {

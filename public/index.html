@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bienvenida · Neix</title>
+<title>Bienvenido · Neix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -904,7 +904,7 @@ h1 em,h2 em,h3 em{font-style:normal!important;font-weight:300!important}
 .hdr.scrolled{border-bottom-color:rgba(255,255,255,.06)!important}
 .logo-pill{background:none!important;padding:0!important;gap:.9rem}
 .logo-pill svg{width:58px!important}
-.logo-pill::after{content:"Bienvenida";font-family:var(--serif);font-size:.86rem;font-weight:400;color:var(--dark-2);padding-left:.9rem;border-left:1px solid rgba(255,255,255,.16);line-height:1.1}
+.logo-pill::after{content:"Bienvenido";font-family:var(--serif);font-size:.86rem;font-weight:400;color:var(--dark-2);padding-left:.9rem;border-left:1px solid rgba(255,255,255,.16);line-height:1.1}
 .bar .pnav{background:transparent!important}
 .bar .pnav button{color:var(--dark-2)!important;background:none}
 .bar .pnav button:hover{color:var(--dark-ink)!important}
@@ -1258,7 +1258,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
   <div class="gate-in">
     <svg class="gate-logo" viewBox="0 0 1080 362" aria-hidden="true"><use href="#logoW"/></svg>
     <span class="gate-eb">Onboarding Neix</span>
-    <div class="g-checking"><h1 id="gateT">Bienvenida a <em>Neix</em></h1><p>Verificando tu cuenta…</p><span class="g-spin" aria-hidden="true"></span></div>
+    <div class="g-checking"><h1 id="gateT">Bienvenido a <em>Neix</em></h1><p>Verificando tu cuenta…</p><span class="g-spin" aria-hidden="true"></span></div>
     <div class="g-ready"><img class="g-av" id="gAv" alt=""><h1 id="gHello">Hola.</h1><p>Ingresás como <b id="gMail"></b></p><button class="g-btn" id="gGo">Ingresar</button></div>
     <div class="g-denied"><h1>Esta guía es para el equipo de <em>Neix</em></h1><p>Entrá con tu cuenta <b>@neix.com.ar</b>. Si ya lo hiciste y seguís viendo este mensaje, escribile a Marketing.</p></div>
   </div>
@@ -1284,7 +1284,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
       <section data-view="inicio">
         <div class="hero">
           <div>
-            <div class="k"><span class="eb">Bienvenida</span></div><h1 id="helloT"><span class="nw">Te damos la bienvenida a <em>Neix</em>.</span></h1>
+            <div class="k"><span class="eb">Bienvenido</span></div><h1 id="helloT"><span class="nw">Te damos la bienvenida a <em>Neix</em>.</span></h1>
             <div class="ctas" id="heroCtas"></div>
             <label class="namebox">¿Cómo te llamás? <input id="nameIn" type="text" autocomplete="given-name" placeholder="Tu nombre"></label>
           </div>
@@ -1472,7 +1472,7 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
         <div class="cl" id="checklist"></div>
       </section>
 
-      <footer class="foot"><span>Bienvenida a Neix · Mantiene Marketing junto con RRHH</span><span class="sig">// Inteligencia financiera</span><svg viewBox="0 0 1080 362" aria-hidden="true"><use href="#logo"/></svg></footer>
+      <footer class="foot"><span>Bienvenido a Neix · Mantiene Marketing junto con RRHH</span><span class="sig">// Inteligencia financiera</span><svg viewBox="0 0 1080 362" aria-hidden="true"><use href="#logo"/></svg></footer>
       </div>
     </main>
   </div>
@@ -1723,7 +1723,7 @@ function go(r,opts={}){
   if(opts.anchor){ setTimeout(()=>document.getElementById(opts.anchor)?.scrollIntoView({block:'start'}),30); }
   else if(!opts.keep) window.scrollTo({top:0,behavior:'instant'});
   const l=RLINKS.find(x=>x.r===r);
-  document.title=(route==='inicio'?'Bienvenida':STEPS[si]?.n||l?.n||'Neix')+' · Neix';
+  document.title=(route==='inicio'?'Bienvenido':STEPS[si]?.n||l?.n||'Neix')+' · Neix';
 }
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(!h||VIEWS.includes(h)||h==='directorio') go(h);});
 

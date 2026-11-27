@@ -12,7 +12,6 @@ export default async function handler(req, res) {
     redirect_uri: origen(req) + "/api/auth/callback", scope: "openid profile email",
     state, nonce, domain_hint: CFG.dominio,
   });
-  if (url.searchParams.get("cuenta")) params.set("prompt", "select_account"); // elegir otra cuenta
   res.setHeader("Set-Cookie", cookie(ESTADO, await firmar({ state, nonce, destino, exp: Date.now() / 1000 + 600 }), 600));
   res.setHeader("Cache-Control", "no-store");
   res.writeHead(302, { Location: `https://login.microsoftonline.com/${CFG.tenantId}/oauth2/v2.0/authorize?${params}` });

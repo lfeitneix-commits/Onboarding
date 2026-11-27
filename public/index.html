@@ -1827,6 +1827,8 @@ $('casa').innerHTML=[
   ['equipo','Espacio común','El lugar para cruzarse con otras áreas'],
   ['vidrio','Inteligencia financiera','Nuestra firma, también en la oficina']
 ].map(([k,t,s])=>`<figure><div class="ph"><img src="${IMG[k]}" alt="${t}, ${s}" loading="lazy"></div><figcaption>${t}<small>${s}</small></figcaption></figure>`).join('')+`<div class="casa-note"><span class="eb">Dos oficinas</span><p>Buenavista, San Fernando, y Mendoza. Cerca de 80 personas, un mismo equipo.</p><span class="sig">// Inteligencia financiera</span></div>`;
+// Una sola tarjeta dada vuelta a la vez: al girar una, las demás vuelven al frente
+const flipOne=el=>{const on=!el.classList.contains('on');document.querySelectorAll('[data-flip].on').forEach(x=>{if(x!==el)x.classList.remove('on');});el.classList.toggle('on',on);};
 const flip=(f,n,b)=>`<div class="flip" role="button" tabindex="0" aria-label="${n}. Dar vuelta" data-flip><div class="in"><div class="face front"><span class="big">${f}</span><div><div>${n}</div><small>Tocá para ver qué significa</small></div></div><div class="face back"><p>${b}</p><small>Tocá para volver</small></div></div></div>`;
 $('flips').innerHTML=flip("ALyC","Agente de Liquidación y Compensación","Puede operar en los mercados en nombre de sus clientes y liquidar esas operaciones. Neix es ALyC Propio N° 145 de la CNV.")+
   flip("AN","Agente de Negociación","Puede negociar en los mercados por cuenta propia y de terceros.")+
@@ -2181,7 +2183,7 @@ document.addEventListener('click',e=>{
   if(el=t.closest('[data-ans]')){const [s,qi,k]=el.dataset.ans.split('|').map(Number); st.quiz[qi]=k;
     if(STEPQ[s].every(x=>st.quiz[x]===QUIZ[x].c)&&!st.done.includes(s)) st.done.push(s);
     save(); renderQuiz(s); paintNext(STEPS.length-1); paintNav(); return;}
-  if(el=t.closest('[data-flip]')) return el.classList.toggle('on');
+  if(el=t.closest('[data-flip]')) return flipOne(el);
   if(el=t.closest('[data-unitjump]')){closeDrawer();go('unidades');return showUnit(el.dataset.unitjump,true);}
   if(el=t.closest('[data-unit]')) return showUnit(el.dataset.unit,true);
   if(el=t.closest('[data-team]')) return openTeam(el.dataset.team);
@@ -2202,7 +2204,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/input|textarea/i.test(e.target.tagName)&&!$('pal').classList.contains('open')){e.preventDefault();return openPal();}
   if(e.key==='Escape'){ if($('pal').classList.contains('open')) return closePal(); closeDrawer();closeSide();}
   const f=e.target.closest&&e.target.closest('[data-flip]');
-  if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.classList.toggle('on');}
+  if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipOne(f);}
 });
 if(/Mac|iPhone|iPad/.test(navigator.platform||'')) document.querySelectorAll('kbd').forEach(k=>{if(k.textContent.startsWith('Ctrl')) k.textContent='⌘ K'; else if(k.textContent==='Ctrl') k.textContent='⌘';});
 

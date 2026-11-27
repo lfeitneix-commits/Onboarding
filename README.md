@@ -1,6 +1,6 @@
 # Onboarding Neix
 
-Guía de bienvenida para el equipo de Neix (`public/index.html`), publicada en Vercel.
+Guía de bienvenida para el equipo de Neix (`public/index.html`), publicada en Vercel: https://onboardingneix.vercel.app/
 Para entrar hay que iniciar sesión con la cuenta de Microsoft de Neix (@neix.com.ar). Es el mismo esquema que el Hub de Productos.
 
 ## Cómo funciona el ingreso
@@ -11,7 +11,7 @@ Para entrar hay que iniciar sesión con la cuenta de Microsoft de Neix (@neix.co
 
 ## Configuración (una vez)
 1. **entra.microsoft.com › App registrations › Hub de Productos Neix** (se reutiliza la misma aplicación):
-   - **Authentication › Web › Redirect URIs › Add URI**: `https://<dominio-de-la-guía>.vercel.app/api/auth/callback` › Save.
+   - **Authentication › Web › Redirect URIs › Add URI**: `https://onboardingneix.vercel.app/api/auth/callback` › Save.
 2. **Vercel › proyecto de la guía › Settings › Environment Variables** (Production):
    - `AZURE_CLIENT_SECRET` = el mismo secreto que usa el Hub de Productos (o uno nuevo de la misma aplicación).
    - `SESSION_SECRET` = un texto largo al azar (40 caracteres o más), distinto del Hub.

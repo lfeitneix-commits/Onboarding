@@ -1677,9 +1677,13 @@ STEPS.forEach((s,i)=>{s.q=STORY[i][0];s.br=STORY[i][1];});
 const HUB='https://producthubneix.vercel.app/';
 STEPS.splice(STEPS.findIndex(s=>s.r==='productos'),1);
 STEPS.forEach(s=>{ const T={"quienes-somos":["Quiénes somos","Quiénes <em>somos</em>"],"unidades":["Áreas","Nuestras <em>áreas</em>"],"equipos":["Equipos y organigrama","Equipos y <em>organigrama</em>"],"glosario":["Glosario financiero","Glosario <em>financiero</em>"],"como-trabajamos":["Plataformas","Nuestras <em>plataformas</em>"],"beneficios":["Beneficios","Nuestros <em>beneficios</em>"]}[s.r]; if(T){ s.nv=T[0]; s.ttl=T[1]; } });
-// Si el producto ya existe como término (ej. "Canje" y "Canje (MEP ↔ cable)", "CEDEAR" y "CEDEARs"), no se repite: el término suma el link al Hub.
-const glBase=n=>n.replace(/\s*\(.*\)/,'').trim().toLowerCase().replace(/s$/,'');
-PRODS.forEach(p=>{ if(!SIMPLE[p.id]) return; const dup=GL.find(g=>g[1]!=='Productos de Neix'&&glBase(g[0])===glBase(p.n)); if(dup){ dup[5]=HUB; return; } GL.push([p.n,'Productos de Neix',SIMPLE[p.id][0],SIMPLE[p.id][1],[],HUB]); });
+// Productos en el glosario: solo los que suman un término general que no está.
+// Los que repiten un término le suman a ese término el link al Hub; los muy específicos de Neix quedan solo en el Hub.
+const GL_MERGE={"acciones-argentinas":"Acción","bonos-cer-dl":"CER","bonos-soberanos":"Bono","canje":"Canje","cauciones":"Caución","cedears":"CEDEAR","cheques":"Cheque de pago diferido","fci":"FCI","futuros-dolar":"Futuro","obligaciones-negociables":"Obligación negociable","on-emision":"Obligación negociable","opciones":"Opción","pagares":"Pagaré bursátil","licitaciones-primarias":"Licitación"};
+const GL_KEEP={"avales-sgr":"Aval de SGR","facturas-fce":"Factura de crédito electrónica (FCE)","fideicomisos":"Fideicomiso financiero","fondos-offshore":"Fondos offshore (mutual funds)","inversiones-alternativas":"Inversiones alternativas","notas-estructuradas":"Nota estructurada","operaciones-bloque":"Operación en bloque","t-bills":"T-Bills"};
+PRODS.forEach(p=>{ if(!SIMPLE[p.id]) return;
+  const m=GL_MERGE[p.id]; if(m){ const t=GL.find(g=>g[0]===m); if(t) t[5]=HUB; return; }
+  if(GL_KEEP[p.id]) GL.push([GL_KEEP[p.id],'Productos de Neix',SIMPLE[p.id][0],SIMPLE[p.id][1],[],HUB]); });
 const RLINKS=[
   {r:"recursos",n:"Todos los recursos",i:"grid"},
   {r:"directorio",n:"Personas",i:"people"},

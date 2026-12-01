@@ -1497,6 +1497,12 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
             <div class="bp"><span class="bp-k">BGH</span><h3>BGH Afinidad</h3><p class="bp-d">El programa de BGH para empresas, con descuentos especiales en toda su línea de productos para el hogar y tecnología.</p>
               <ol><li>Registrate con tu mail corporativo en afinidad.bgh.com.ar.</li><li>Elegí “NEIX” como tu empresa en el formulario.</li><li>Completá tus datos y el código de acceso que te llega por mail.</li><li>Listo: ya tenés descuentos en toda la línea BGH.</li></ol>
               <a class="pl-go" href="https://afinidad.bgh.com.ar/" target="_blank" rel="noopener">Ingresar a BGH Afinidad ↗</a></div>
+            <div class="bp"><span class="bp-k">Grupo Peñaflor</span><h3>Corporate Access</h3><p class="bp-d">Beneficios exclusivos en vinos y spirits de Grupo Peñaflor, una de las principales bodegas argentinas.</p>
+              <ol><li>Registrate en el sitio de Grupo Peñaflor.</li><li>Creá tu cuenta seleccionando “NEIX” en empresa.</li><li>Completá tus datos.</li><li>Listo: ya podés disfrutar de los beneficios.</li></ol>
+              <a class="pl-go" href="https://vi.grupo-penaflor.com.ar/pages/registro" target="_blank" rel="noopener">Registrarme en Grupo Peñaflor ↗</a></div>
+            <div class="bp"><span class="bp-k">Unilever</span><h3>Club de beneficios</h3><p class="bp-d">Hasta 50% de descuento en productos de las primeras marcas de Unilever.</p>
+              <ol><li>Registrate en Club de beneficios.</li><li>Creá tu cuenta seleccionando “NEIX” en empresa.</li><li>Completá tus datos.</li><li>Listo: ya podés disfrutar de los beneficios.</li></ol>
+              <a class="pl-go" href="https://clubdebeneficios.com/customer/account/create/" target="_blank" rel="noopener">Registrarme en Club de beneficios ↗</a></div>
           </div>
         </div>
         <div class="quiz" data-step="6"></div>
@@ -1590,6 +1596,7 @@ const PLATS={
   mkthub:{n:"MKT Hub",que:"Donde está todo el manual de marca de Neix: identidad visual, logos, tipografías, colores y cómo usarlos.",quien:"Todo el equipo, cada vez que necesite usar la marca."},
   referenciados:{n:"Sistema de referenciados",que:"Donde se registran las personas que recomiendan a Neix y los clientes que llegan por ellas, para seguir cada referido."+V,quien:"Financial Advisors y comerciales que trabajan con referenciadores."+V},
   mav:{n:"Rueda MAV",que:"El dashboard que muestra en una sola pantalla todo lo que pasa en el MAV, con datos históricos desde enero de 2024: volumen de cheques y pagarés, tasas por segmento y plazo, curvas en pesos, MEP y dólar linked, indicadores del BCRA, ranking de agentes, riesgo disponible por SGR y un simulador que compara la tasa del banco con su equivalente en el MAV.",quien:"Mesa y Banca Corporativa, para acompañar a los clientes corporativos. Cada persona tiene su link personal: pedilo a Nico Olivares."},
+  turecibo:{n:"Tu Recibo",que:"Donde ves y descargás tus recibos de sueldo.",quien:"Todo el equipo."},
   perf:{n:"Tableros de performance",que:"Los tableros donde se siguen los números de la compañía y de cada área."+V,quien:"Equipos internos, según los permisos de cada uno."+V}
 };
 
@@ -1944,7 +1951,7 @@ function openProd(id){
 }
 
 /* ── 05 Cómo trabajamos ── */
-$('plgrid').innerHTML=Object.entries(PLATS).map(([k,p])=>{const L={hb:'https://clientes.neix.com.ar/',welcom:'https://onboarding.neix.com.ar/',dashboard:'https://dashboard.neix.com.ar/',nexos:'https://dashboard.neix.com.ar/orders',producthub:'https://producthubneix.vercel.app/',mkthub:'https://neixmkthub.netlify.app/',referenciados:'https://ambitious-bush-05ce6c00f.7.azurestaticapps.net/',perf:'https://performance-tableros.neix.ar/'}[k];return `<div class="plcard" id="pl-${k}"><h4>${p.n}</h4><div class="r"><small>Qué es</small><span>${txt(p.que)}</span></div><div class="r"><small>Quién la usa</small><span>${txt(p.quien)}</span></div>${L?`<a class="pl-go" href="${L}" target="_blank" rel="noopener">${'Abrir '+p.n} ↗</a>`:k==='mav'?`<span class="pl-go pl-ask">Link personal: pedilo a Nico Olivares</span>`:''}</div>`;}).join('');
+$('plgrid').innerHTML=Object.entries(PLATS).map(([k,p])=>{const L={hb:'https://clientes.neix.com.ar/',welcom:'https://onboarding.neix.com.ar/',dashboard:'https://dashboard.neix.com.ar/',nexos:'https://dashboard.neix.com.ar/orders',producthub:'https://producthubneix.vercel.app/',mkthub:'https://neixmkthub.netlify.app/',referenciados:'https://ambitious-bush-05ce6c00f.7.azurestaticapps.net/',perf:'https://performance-tableros.neix.ar/',turecibo:'https://www.turecibo.com/e/login'}[k];return `<div class="plcard" id="pl-${k}"><h4>${p.n}</h4><div class="r"><small>Qué es</small><span>${txt(p.que)}</span></div><div class="r"><small>Quién la usa</small><span>${txt(p.quien)}</span></div>${L?`<a class="pl-go" href="${L}" target="_blank" rel="noopener">${'Abrir '+p.n} ↗</a>`:k==='mav'?`<span class="pl-go pl-ask">Link personal: pedilo a Nico Olivares</span>`:''}</div>`;}).join('');
 /* plataformas con link */
 let simI=0,timer=null;
 $('track').insertAdjacentHTML('beforeend','<svg class="arcsvg" viewBox="0 0 400 480" preserveAspectRatio="none" aria-hidden="true"><circle cx="-190" cy="240" r="370" vector-effect="non-scaling-stroke"/></svg>'+SIM.map((s,i)=>`<button class="stop" data-stop="${i}" aria-label="${s.t}"><i></i><span class="snum">0${i+1}</span><span class="sl">${s.t}</span></button>`).join(''));
@@ -2066,7 +2073,7 @@ $('bgrid').innerHTML=[
   ["tool","Traslados","Neix te acompaña con los traslados para llegar a la oficina."],
   ["star","Día de cumpleaños","El día de tu cumpleaños es para vos."],
   ["cal","5 días adicionales Neix","Cinco días libres por año, además de tus vacaciones."],
-  ["gift","Plataformas de beneficios","Descuentos exclusivos en Samsung y BGH para quienes trabajamos en Neix."]
+  ["gift","Plataformas de beneficios","Descuentos exclusivos en Samsung, BGH, Grupo Peñaflor y Unilever para quienes trabajamos en Neix."]
 ].map(([i,t,d])=>`<div class="bcard"><span class="ji" style="margin-bottom:1.6rem"><svg><use href="#i-${i}"/></svg></span><h4>${t}</h4><p style="color:var(--muted);margin-top:.3rem">${d}${V}</p></div>`).join('');
 
 /* ── Recursos ── */

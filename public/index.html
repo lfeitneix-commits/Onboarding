@@ -532,8 +532,8 @@ mark{background:rgba(154,142,125,.3);color:inherit;border-radius:3px;padding:0 .
   .himgs{grid-template-columns:1fr 1fr;height:260px}
   .ochip{font-size:.72rem;padding:.3rem .55rem}
   .ochip.u{font-size:.78rem;padding:.4rem .6rem}
-  #punits,#pcats,#dareas,#gcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1.25rem;padding-right:1.25rem}
-  #punits .chip,#pcats .chip,#dareas .chip,#gcats .chip{white-space:nowrap}
+  #punits,#pcats,#dareas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1.25rem;padding-right:1.25rem}
+  #punits .chip,#pcats .chip,#dareas .chip{white-space:nowrap}
 }
 /* ════ v4: más sobrio ════ */
 :root{--bg:#F2F1EE;--surface:#FFFFFF;--line:rgba(61,61,61,.09);--r:18px}
@@ -1471,7 +1471,6 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
         <header class="phead"><div><div class="k"><span class="eb">Glosario financiero</span></div><h1>¿Qué significa lo que <em>decimos</em>?</h1><p class="lead">Los términos que vas a escuchar todos los días en Neix y en el mercado, con su significado y un ejemplo de cómo se usan.</p></div></header>
         <div class="gl-tools">
           <div class="search"><svg><use href="#mag"/></svg><input type="search" id="gq" placeholder="Buscá un término (ej: caución, TIR, comitente)" aria-label="Buscar en el glosario"></div>
-          <div class="chips" id="gcats"></div>
           <div class="letters" id="letters"></div>
         </div>
         <a class="hubban" href="https://producthubneix.vercel.app/" target="_blank" rel="noopener"><span><b>¿Buscás un producto?</b> Acá tenés qué es cada uno en palabras simples. La ficha completa, con condiciones y materiales para el cliente, está en el Hub de Productos.</span><span class="hubgo">Abrir el Hub ↗</span></a>
@@ -2057,7 +2056,6 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
 addEventListener('scroll',()=>{ if(!glPop.hidden&&!glPop.classList.contains('sheet')) glPopClose(); },{passive:true});
 
 function glRender(){
-  $('gcats').innerHTML=GCATS.map(c=>`<button class="chip" data-gc="${c}" aria-pressed="${gf.c===c}">${c}</button>`).join('');
   const letters=new Set(GL.map(g=>up(g[0])[0]));
   $('letters').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<button data-gl="${l}" ${letters.has(l)?'':'disabled'} aria-pressed="${gf.l===l}">${l}</button>`).join('');
   const q=gf.q.trim().toLowerCase();

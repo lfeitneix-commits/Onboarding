@@ -1079,7 +1079,7 @@ section.v-in .phead h1,section.v-in .hero h1{animation:heroIn 1.1s cubic-bezier(
 html body #journey.journey{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none;margin-left:auto;margin-right:auto}
 html body #journey.journey .jc .cov{height:clamp(160px,15vw,280px)!important}
 /* Las fotos son verticales: cada una se encuadra en lo importante (gente, cartel, velero) */
-#journey .jc:nth-child(1) .cov img{object-position:center 6%}
+#journey .jc:nth-child(1) .cov img{object-position:42% 42%}
 #journey .jc:nth-child(2) .cov img{object-position:center 62%}
 #journey .jc:nth-child(3) .cov img{object-position:center 52%}
 #journey .jc:nth-child(4) .cov img{object-position:center 45%}
@@ -1792,7 +1792,7 @@ function paintHome(){
   $('journeySub').textContent=nx<0?'Completaste los cinco pasos. Todo sigue disponible para repasar cuando quieras.':st.done.length?`Vas ${st.done.length} de 5. Seguí por donde quedaste: el siguiente paso está destacado.`:'Cinco pasos, unos 45 minutos en total. Podés hacerlos en uno o varios días: tu avance se guarda solo.';
   $('journey').innerHTML=STEPS.map((s,i)=>{
     const d=false, nxt=false, sn=false;
-    const cov={"quienes-somos":"edificio","unidades":"mesa","equipos":"equipo","productos":"vidrio","glosario":"recepcion","como-trabajamos":"colaboradora","beneficios":"velero"}[s.r];
+    const cov={"quienes-somos":"edificioNuevo","unidades":"mesa","equipos":"equipo","productos":"vidrio","glosario":"recepcion","como-trabajamos":"colaboradora","beneficios":"velero"}[s.r];
     return `<button class="jc ${d?'done':''} ${nxt?'next':''}" data-route="${s.r}"><span class="cov"><img src="${IMG[cov]}" alt=""></span><span class="n">0${i+1}.</span><span class="st"></span><span class="jb"><span class="ji"><svg><use href="#i-${({"quienes-somos":"star","unidades":"grid","equipos":"people","productos":"box","glosario":"book","como-trabajamos":"tool","beneficios":"gift"})[s.r]}"/></svg></span><small class="jl">${s.nv}</small><h3>${s.q}</h3>${nxt?`<p>${s.d}</p><span class="go">${sn?'Continuar':'Empezar'}</span>`:''}</span></button>`;
   }).join('');
 }

@@ -2069,10 +2069,10 @@ $('gq').addEventListener('input',e=>{gf.q=e.target.value;gf.l=null;glRender();})
 
 /* ── Beneficios ── */
 $('bgrid').innerHTML=[
+  ["cal","5 días adicionales Neix","Cinco días libres por año, además de tus vacaciones."],
+  ["star","Día de cumpleaños","El día de tu cumpleaños es para vos."],
   ["book","Convenios con universidades","Acuerdos con universidades para que sigas formándote y creciendo en tu rol."],
   ["tool","Traslados","Neix te acompaña con los traslados para llegar a la oficina."],
-  ["star","Día de cumpleaños","El día de tu cumpleaños es para vos."],
-  ["cal","5 días adicionales Neix","Cinco días libres por año, además de tus vacaciones."],
   ["gift","Plataformas de beneficios","Descuentos exclusivos en Samsung, BGH, Grupo Peñaflor y Unilever para quienes trabajamos en Neix."]
 ].map(([i,t,d])=>`<div class="bcard"><span class="ji" style="margin-bottom:1.6rem"><svg><use href="#i-${i}"/></svg></span><h4>${t}</h4><p style="color:var(--muted);margin-top:.3rem">${d}${V}</p></div>`).join('');
 

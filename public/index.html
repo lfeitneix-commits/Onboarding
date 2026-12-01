@@ -1246,6 +1246,19 @@ section.v-in .phead .lead,section.v-in .hero p,section.v-in .phead .eb,section.v
 .tp-card b{font-size:.95rem;font-weight:500;color:var(--strong);line-height:1.3}
 .tp-card small{font-size:.8rem;color:var(--muted);line-height:1.35}
 .tp-h{font-size:.72rem!important;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--arena)!important;margin:1.6rem 0 1rem!important;text-align:center}
+/* Ventana del equipo: tamaños según el alto de la pantalla, así los equipos chicos entran sin scroll */
+.drawer.pop{max-height:calc(100vh - 32px);padding:clamp(1rem,3.2vh,2rem) clamp(1.2rem,3vw,2.2rem) clamp(1.2rem,3.6vh,2.4rem)}
+.drawer.pop .dr-top{margin-bottom:clamp(.2rem,1vh,1rem)}
+.drawer.pop h3{font-size:clamp(1.5rem,4.2vh,2.3rem)!important;margin-bottom:clamp(.6rem,2vh,1.4rem)}
+.drawer.pop .tp-grid{gap:clamp(.7rem,2.2vh,1.6rem) 1rem}
+.drawer.pop .tp-grid+.tp-grid{margin-top:clamp(.7rem,2.2vh,1.6rem)}
+.drawer.pop .tp-grid.tp-lead{padding-bottom:clamp(.7rem,2.2vh,1.6rem);margin-bottom:clamp(.7rem,2vh,1.4rem)}
+.drawer.pop .tp-card .av.tp{width:clamp(64px,11.5vh,112px);height:clamp(64px,11.5vh,112px);margin-bottom:clamp(.25rem,.9vh,.55rem)}
+@media (min-width:601px){.drawer.pop .tp-lead .tp-card{width:220px}}
+@media (max-width:600px){.drawer.pop .tp-grid{gap:.9rem .4rem}.drawer.pop .tp-card{width:calc(33.333% - .3rem)}.drawer.pop .tp-card b{font-size:.82rem}.drawer.pop .tp-card small{font-size:.72rem}
+  .drawer.pop .tp-card .av.tp{width:clamp(56px,8.5vh,80px);height:clamp(56px,8.5vh,80px)}html body .drawer.pop .tp-lead .tp-card{width:calc(50% - .3rem)}html body .drawer.pop .tp-lead .tp-card .av.tp{width:clamp(64px,10vh,92px);height:clamp(64px,10vh,92px)}}
+.drawer.pop .tp-lead .tp-card .av.tp{width:clamp(72px,13vh,128px);height:clamp(72px,13vh,128px)}
+.drawer.pop .tp-h{margin:clamp(.8rem,2.2vh,1.6rem) 0 clamp(.5rem,1.4vh,1rem)!important}
 .drawer.pop h3{text-align:center}
 .drawer.pop .dr-top .cat{flex:1;text-align:center;padding-left:44px}
 @media (max-width:600px){.drawer.pop{padding:1.4rem 1.1rem 1.8rem}.tp-grid{gap:1.3rem .6rem}.tp-card{width:calc(50% - .3rem)}.tp-card .av.tp{width:92px;height:92px}.tp-lead .tp-card .av.tp{width:104px;height:104px}}

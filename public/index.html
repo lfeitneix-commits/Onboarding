@@ -227,6 +227,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mk h4{font-size:1.5rem}
 .mk small{display:block;color:var(--muted);font-size:.82rem;margin:.2rem 0 .6rem}
 .mk p{font-size:.92rem}
+.mk-go{display:inline-block;margin-top:.7rem;font-size:.85rem;font-weight:500;color:var(--strong);text-decoration:none;border-bottom:1px solid var(--arena);padding-bottom:1px}
+.mk-go:hover{border-bottom-color:var(--strong)}
 
 .sw{display:flex;min-height:230px;border-radius:var(--r);overflow:hidden}
 .sw>div{flex:1;min-width:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:flex-grow .7s cubic-bezier(.7,0,.2,1)}
@@ -1581,9 +1583,9 @@ const TEAM={"marketing": [{"n": "Maria del Pilar Garat", "sub": ""}, {"n": "Feli
 const GERENCIA=[{"n": "Esteban Goyheneix", "sub": ""}, {"n": "Lucas Mieres", "sub": ""}, {"n": "Catalina Cirio", "sub": ""}, {"n": "Luna Feit", "sub": ""}];
 
 const MARKETS=[
-  {n:"ByMA",f:"Bolsas y Mercados Argentinos",d:"El mercado principal de acciones, bonos, CEDEARs y cauciones."},
-  {n:"A3 Mercados",f:"Ex MAE y Matba Rofex",d:"Renta fija, cambios, futuros y opciones. Nació de la integración del MAE con Matba Rofex."},
-  {n:"MAV",f:"Mercado Argentino de Valores",d:"El mercado de las pymes: cheques, pagarés y ON pyme."}
+  {n:"ByMA",u:"https://www.byma.com.ar/",f:"Bolsas y Mercados Argentinos",d:"El mercado principal de acciones, bonos, CEDEARs y cauciones."},
+  {n:"A3 Mercados",u:"https://a3mercados.com.ar/",f:"Ex MAE y Matba Rofex",d:"Renta fija, cambios, futuros y opciones. Nació de la integración del MAE con Matba Rofex."},
+  {n:"MAV",u:"https://mav-sa.com.ar/",f:"Mercado Argentino de Valores",d:"El mercado de las pymes: cheques, pagarés y ON pyme."}
 ];
 const INTL=["Interactive Brokers","J.P. Morgan","BNY Mellon (Pershing)","StoneX"];
 
@@ -1841,7 +1843,7 @@ const flipOne=el=>{const on=!el.classList.contains('on');document.querySelectorA
 const flip=(f,n,b)=>`<div class="flip" role="button" tabindex="0" aria-label="${n}. Dar vuelta" data-flip><div class="in"><div class="face front"><span class="big">${f}</span><div><div>${n}</div><small>Tocá para ver qué significa</small></div></div><div class="face back"><p>${b}</p><small>Tocá para volver</small></div></div></div>`;
 $('flips').innerHTML=flip("ALyC","Agente de Liquidación y Compensación","Puede operar en los mercados en nombre de sus clientes y liquidar esas operaciones. Neix es ALyC Propio N° 145 de la CNV.")+
   flip("ACyDI","Agente de Colocación y Distribución Integral","Puede colocar y distribuir fondos comunes de inversión. Neix es ACyDI N° 14 de la CNV.");
-$('markets').innerHTML=MARKETS.map(m=>`<div class="mk"><h4>${m.n}</h4><small>${m.f}</small><p>${m.d}</p></div>`).join('');
+$('markets').innerHTML=MARKETS.map(m=>`<div class="mk"><h4>${m.n}</h4><small>${m.f}</small><p>${m.d}</p>${m.u?`<a class="mk-go" href="${m.u}" target="_blank" rel="noopener">Ir al sitio ↗</a>`:''}</div>`).join('');
 $('intl').textContent=INTL.join(', ').replace(/, ([^,]*)$/,' y $1');
 /* ── 02 Unidades (órbita) ── */
 const ORB_IN=UNITS, ORB_OUT=SUPPORT;

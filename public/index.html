@@ -1605,7 +1605,7 @@ const AREAS={
     what:"Se ocupa de que cada operación que se ejecuta llegue a buen puerto: la liquida, controla que los fondos y los títulos estén donde tienen que estar y lo refleja en la cuenta del cliente."+V,
     items:["Liquidación de operaciones","Custodia y movimientos de títulos y fondos","Acreditación de cupones, dividendos y rescates"],leader:{n:"Silvia Olid",r:"Líder de Operaciones y Compliance"}},
   compliance:{n:"Compliance",m:"CO",kind:"Área de soporte",s:"Normativa y prevención",
-    what:"Asegura el cumplimiento de la normativa de la CNV y de prevención de lavado de activos, incluyendo el alta y perfilamiento de clientes."+V,
+    what:"Asegura el cumplimiento de la normativa de la CNV y de prevención de lavado de activos, incluyendo el alta y perfilamiento de clientes.",
     items:["Alta de clientes y legajos","Perfil de inversor","Prevención de lavado de activos","Relación con los reguladores"],leader:{n:"Silvia Olid",r:"Líder de Operaciones y Compliance"}},
   it:{n:"IT",m:"IT",kind:"Área de soporte",s:"Sistemas e infraestructura",
     what:"Desarrolla y mantiene los sistemas y la infraestructura con la que trabaja Neix, incluidas las plataformas propias como Nexos."+V,
@@ -1700,7 +1700,7 @@ const GROLE={"Lucas Mieres":"Presidente y accionista","Esteban Goyheneix":"Chair
   TEAM.mesa=(TEAM.mesa||[]).concat([{n:"Lucca Vignoli",sub:"Estrategia",rol:"Pasante"},{n:"Gregorio Rosello",sub:"Trading"}]);
   TEAM.rrhh=[{n:"Sofia Santangelo"},{n:"Martina Perez Monti"}];
   AREAS.ger.leader=[{n:"Esteban Goyheneix",r:"Chairman y accionista"},{n:"Lucas Mieres",r:"Presidente y accionista"}];
-  AREAS.rrhh={n:"Recursos Humanos",kind:"Área de soporte",s:"Las personas de Neix",what:"Acompaña a cada persona de Neix desde su ingreso: selección, bienvenida, beneficios, licencias, capacitación y cultura."+V,items:["Ingresos y bienvenida","Beneficios, vacaciones y licencias","Capacitación y desarrollo","Cultura, Neix 7 y Great Place to Work"],leader:{n:"Sofia Santangelo",r:"Líder de Recursos Humanos"}};
+  AREAS.rrhh={n:"Recursos Humanos",kind:"Área de soporte",s:"Las personas de Neix",what:"Acompaña a cada persona de Neix desde su ingreso: selección, bienvenida, beneficios, licencias, capacitación y cultura.",items:["Ingresos y bienvenida","Beneficios, vacaciones y licencias","Capacitación y desarrollo","Cultura, Neix 7 y Great Place to Work"],leader:{n:"Sofia Santangelo",r:"Líder de Recursos Humanos"}};
   SUPPORT.splice(SUPPORT.indexOf("ger"),0,"rrhh"); }
 GERENCIA.sort((a,b)=>(b.n==="Esteban Goyheneix")-(a.n==="Esteban Goyheneix"));
 const ALLP=[...GERENCIA.map(p=>({...p,area:"gerencia"})),...Object.entries(TEAM).flatMap(([k,ps])=>ps.map(p=>({...p,area:k})))];
